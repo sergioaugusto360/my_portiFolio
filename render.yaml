@@ -1,0 +1,26 @@
+# Deploy no Render (plano gratuito): um único serviço Node.
+# O Express serve a API em /api e o build do React em todas as outras rotas.
+# Banco: PostgreSQL gratuito no Neon (https://neon.tech); cole a connection string em DATABASE_URL.
+services:
+  - type: web
+    name: portfolio-sergio-rodrigues
+    runtime: node
+    plan: free
+    # --include=dev: TypeScript e Vite são devDependencies e são necessários no build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: GITHUB_USER
+        value: sergioaugusto360
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # pedido na criação: cole a connection string do Neon
+      - key: GITHUB_TOKEN
+        sync: false # opcional: deixe em branco

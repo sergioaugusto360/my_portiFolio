@@ -59,7 +59,15 @@ npm run build
 NODE_ENV=production npm start
 ```
 
-Em produção o Express serve o build do front-end, então tudo roda em um único serviço (Render, Railway, Fly.io, VPS). Configure `DATABASE_URL`, `CORS_ORIGIN`, `IP_HASH_SALT` e, se quiser, `GITHUB_TOKEN`.
+Em produção o Express serve o build do front-end, então tudo roda em um único serviço (Render, Railway, Fly.io, VPS). Configure `DATABASE_URL`, `CORS_ORIGIN`, `IP_HASH_SALT` e, se quiser, `GITHUB_TOKEN`. A tabela é criada automaticamente na inicialização quando `DATABASE_URL` está definida.
+
+### Deploy gratuito (Render + Neon)
+
+1. Crie um banco no [Neon](https://neon.tech) e copie a connection string.
+2. No [Render](https://render.com): **New → Blueprint**, escolha este repositório. O `render.yaml` já define build, start e health check.
+3. Cole a connection string em `DATABASE_URL` e confirme. Cada `git push` na `main` gera um novo deploy.
+
+No plano gratuito o serviço "dorme" após 15 min sem acesso; a primeira visita depois disso leva cerca de 1 minuto.
 
 ## Endpoints
 
